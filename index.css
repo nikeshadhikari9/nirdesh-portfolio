@@ -1,0 +1,272 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Courier New", monospace;
+}
+
+body {
+  background: #111;
+  color: #e0e0e0;
+  font-family: "Inter", "Segoe UI", "Courier New", monospace;
+  overflow: hidden;
+}
+
+/* LOADING SCREEN */
+#loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  color: #0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-size: 1rem;
+  z-index: 9999;
+}
+
+/* Terminal CLI look */
+#terminal {
+  background: #181818;
+  border-radius: 8px;
+  box-shadow: 0 0 32px #000a;
+  padding: 32px 24px 24px 24px;
+  min-width: 340px;
+  max-width: 90vw;
+  min-height: 220px;
+  font-size: 1.08rem;
+  color: #0f0;
+  font-family: "Fira Mono", "Consolas", "Courier New", monospace;
+  position: relative;
+  margin: 0 auto;
+}
+
+#terminal {
+  background: #181818;
+  border-radius: 8px;
+  box-shadow: 0 0 32px #000a;
+  padding: 32px 24px 24px 24px;
+  width: 90%;
+  max-width: 600px; /* ✅ prevents being too wide */
+  min-width: 280px; /* ✅ works on mobile */
+  min-height: 120px;
+  font-size: 1.08rem;
+  color: #0f0;
+  font-family: "Fira Mono", "Consolas", "Courier New", monospace;
+  margin: 0 auto;
+  word-break: break-word; /* ✅ ensures words stay inside */
+}
+
+/* Blinking cursor effect */
+.cli-cursor {
+  display: inline-block;
+  width: 10px;
+  background: none;
+  color: #0f0;
+  animation: blink 1s steps(1) infinite;
+  font-weight: bold;
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* BACKGROUND CANVAS (hidden at first) */
+#matrixCanvas {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  z-index: -1;
+}
+
+/* MAIN CONTENT (hidden initially) */
+#content {
+  display: none;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  color: #00ff00;
+  text-shadow: 0 0 8px #00ff00;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  animation: none;
+}
+
+@keyframes glitch {
+  0% {
+    text-shadow: 2px 2px #ff00ff, -2px -2px #00ffff;
+  }
+
+  50% {
+    text-shadow: -2px 2px #ff00ff, 2px -2px #00ffff;
+  }
+
+  100% {
+    text-shadow: 2px -2px #ff00ff, -2px 2px #00ffff;
+  }
+}
+
+.typewriter {
+  margin-top: 10px;
+  color: #b0ffb0;
+  border-right: none;
+  width: auto;
+  overflow: visible;
+  animation: none;
+  font-size: 1.1rem;
+  font-family: inherit;
+}
+
+/* Neon Glow Animation */
+@keyframes neonGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px #00ffea, 0 0 40px #00ffea, 0 0 60px #00ffea;
+    border-color: #00ffea;
+  }
+
+  50% {
+    box-shadow: 0 0 40px #ff00ea, 0 0 80px #ff00ea, 0 0 120px #ff00ea;
+    border-color: #ff00ea;
+  }
+}
+
+/* Extravagant Card */
+.card {
+  background: #181818;
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 28px 20px;
+  margin: 24px auto;
+  max-width: 480px;
+  text-align: left;
+  box-shadow: 0 2px 24px rgba(0, 255, 0, 0.08);
+  transition: box-shadow 0.3s;
+}
+
+.card:hover {
+  box-shadow: 0 4px 32px rgba(0, 255, 0, 0.15);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border-radius: 20px;
+  border: 2px dashed #ff00ea;
+  opacity: 0.2;
+  pointer-events: none;
+  animation: neonGlow 3s infinite alternate;
+}
+
+/* Header Avatar */
+header img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid #00ff00;
+  box-shadow: 0 0 12px #00ff00;
+  margin-bottom: 12px;
+  object-fit: cover;
+  background: #222;
+  animation: none;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  #loading {
+    font-size: 1rem;
+    padding: 0;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+  #terminal {
+    min-width: 0;
+    max-width: 96vw;
+    width: 96vw;
+    margin: 12vh auto 0 auto;
+    padding: 10px 2vw 10px 2vw;
+    font-size: 1rem;
+    min-height: 60px;
+    box-shadow: 0 0 8px #000a;
+    border-radius: 6px;
+    position: relative;
+    left: 0;
+    right: 0;
+  }
+  #terminal p {
+    font-size: 1rem;
+    word-break: break-all;
+    max-width: 92vw;
+    overflow-wrap: break-word;
+  }
+  .cli-cursor {
+    width: 7px;
+    font-size: 1em;
+  }
+  #cli-input {
+    width: 60vw !important;
+    min-width: 80px;
+    max-width: 92vw;
+    font-size: 1em;
+    padding: 2px 4px;
+  }
+}
+
+/* Make input always fit parent */
+#cli-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #0f0;
+  font-family: inherit;
+  font-size: 1em;
+  width: 120px;
+  max-width: 90vw;
+  box-sizing: border-box;
+}
+
+/* Hide playful matrix symbols */
+body::before {
+  display: none;
+}
+
+h2 {
+  margin-bottom: 12px;
+  color: #00ff00;
+  font-size: 1.3rem;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+footer {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  color: #08e631;
+}
